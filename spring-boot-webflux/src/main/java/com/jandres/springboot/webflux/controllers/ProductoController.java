@@ -63,12 +63,12 @@ public class ProductoController {
     }
 
 
-    @GetMapping( {"/listar", "/"})
-    public Mono<String> vet(Model model, @PathVariable String id){
+    @GetMapping("/ver/{id}")
+    public Mono<String> ver(Model model, @PathVariable String id){
 
         return service.findById(id)
                 .doOnNext(p ->{
-                    model.addAttribute("producto", id);
+                    model.addAttribute("producto", p);
                     model.addAttribute("titulo", "Detalle producto");
 
                 }).switchIfEmpty(Mono.just(new Producto()))
